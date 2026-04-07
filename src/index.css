@@ -1,0 +1,119 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --bg-main: #f8fafc;
+    --text-primary: #0f172a;
+    --text-secondary: #64748b;
+    --card-bg: #ffffff;
+    --card-border: #e2e8f0;
+    --nav-bg: rgba(255, 255, 255, 0.8);
+    --hover-bg: #f1f5f9;
+  }
+  
+  .dark {
+    --bg-main: #020617;
+    --text-primary: #f8fafc;
+    --text-secondary: #94a3b8;
+    --card-bg: #0f172a;
+    --card-border: #1e293b;
+    --nav-bg: rgba(15, 23, 42, 0.8);
+    --hover-bg: #1e293b;
+  }
+
+  /* Admin System Theme Override */
+  .theme-admin {
+    --bg-main: #0a0a0a;
+    --text-primary: #f5f5f5;
+    --text-secondary: #a3a3a3;
+    --card-bg: #171717;
+    --card-border: #262626;
+    --nav-bg: rgba(23, 23, 23, 0.9);
+    --hover-bg: #262626;
+  }
+  .theme-admin .btn-primary {
+    background-image: linear-gradient(to right, #cfb53b, #d4af37);
+    color: #000;
+  }
+  .theme-admin .btn-primary:hover {
+    background-image: linear-gradient(to right, #d4af37, #cd9700);
+  }
+
+  body {
+    @apply font-sans antialiased bg-[var(--bg-main)] text-[var(--text-primary)] transition-colors duration-300;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-['Outfit'] tracking-tight;
+  }
+}
+
+@layer components {
+  .btn-primary {
+    @apply relative inline-flex items-center justify-center px-5 py-2.5 
+           bg-gradient-to-r from-brand-600 to-brand-500 hover:from-brand-500 hover:to-brand-400
+           text-white font-medium rounded-xl transition-all duration-300 
+           focus:outline-none focus:ring-2 focus:ring-brand-500 focus:ring-offset-2 
+           dark:focus:ring-offset-slate-900
+           shadow-sm hover:shadow-brand-500/25 active:scale-[0.98]
+           disabled:opacity-50 disabled:cursor-not-allowed;
+  }
+  .btn-secondary {
+    @apply inline-flex items-center justify-center px-4 py-2 
+           bg-[var(--card-bg)] text-[var(--text-primary)] font-medium rounded-xl 
+           border border-[var(--card-border)] hover:bg-[var(--hover-bg)] 
+           transition-colors duration-200 focus:outline-none focus:ring-2 
+           focus:ring-offset-2 focus:ring-brand-500 dark:focus:ring-offset-slate-900;
+  }
+  .card {
+    @apply bg-[var(--card-bg)] rounded-2xl shadow-sm border border-[var(--card-border)] 
+           overflow-hidden transition-all duration-300;
+  }
+  
+  .glass-nav {
+    @apply bg-[var(--nav-bg)] backdrop-blur-md border-b border-[var(--card-border)];
+  }
+
+  /* Dynamic CSS Project Themes based on Project/Skill Category */
+  .theme-programming {
+    @apply border-blue-500/30;
+    --card-bg: theme('colors.blue.50');
+    --hover-bg: theme('colors.blue.100');
+  }
+  .dark .theme-programming {
+    --card-bg: theme('colors.blue.950');
+    --hover-bg: theme('colors.blue.900');
+    @apply border-blue-500/30;
+  }
+
+  .theme-design {
+    @apply border-fuchsia-500/30;
+    --card-bg: theme('colors.fuchsia.50');
+    --hover-bg: theme('colors.fuchsia.100');
+  }
+  .dark .theme-design {
+    --card-bg: theme('colors.fuchsia.950');
+    --hover-bg: theme('colors.fuchsia.900');
+    @apply border-fuchsia-500/30;
+  }
+
+  .theme-business {
+    @apply border-emerald-500/30;
+    --card-bg: theme('colors.emerald.50');
+    --hover-bg: theme('colors.emerald.100');
+  }
+  .dark .theme-business {
+    --card-bg: theme('colors.emerald.950');
+    --hover-bg: theme('colors.emerald.900');
+    @apply border-emerald-500/30;
+  }
+
+  /* Drag and Drop Utilities */
+  .drag-over {
+    @apply border-dashed border-2 border-brand-500 bg-brand-50/50 dark:bg-brand-900/20 scale-[1.02] scale-105 transition-transform;
+  }
+}
