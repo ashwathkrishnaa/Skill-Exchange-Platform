@@ -176,4 +176,10 @@ app.post('/seed', async (req, res) => {
 });
 
 const PORT = process.env.PORT || 5000;
+server.on('error', (err) => {
+  if (err.code === 'EADDRINUSE') {
+    console.error(`Port ${PORT} in use. Kill it with: npx kill-port ${PORT}`);
+    process.exit(1);
+  } else throw err;
+});
 server.listen(PORT, () => console.log(`Server running on port ${PORT} with Socket.IO`));
